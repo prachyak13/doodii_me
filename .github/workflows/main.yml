@@ -1,0 +1,32 @@
+name: Update doodii.w3u
+
+on:
+  schedule:
+    - cron: "45 */2 * * *"
+    - cron: "15 1-23/2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: update-doodii-w3u
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python scripts/gen_w3u.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add doodii.w3u && git diff --staged --quiet || (git commit -m "chore: refresh doodii.w3u" && git push origin main)
