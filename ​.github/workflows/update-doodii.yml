@@ -2,7 +2,6 @@ name: Update doodii.w3u
 
 on:
   schedule:
-    # รันทุก 1 ชั่วโมง 45 นาที (105 นาที) เพื่อรีเฟรช Token ก่อนหมดอายุ 120 นาที
     - cron: "45 */2 * * *"
     - cron: "15 1-23/2 * * *"
   workflow_dispatch:
@@ -37,7 +36,7 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
 
-      - name: Run gen_w3u.py to overwrite stream URLs
+      - name: Run gen_w3u.py
         run: python scripts/gen_w3u.py
 
       - name: Commit and push updated doodii.w3u
@@ -52,10 +51,5 @@ jobs:
           fi
 
           git commit -m "chore: refresh doodii.w3u stream tokens"
-
-          # ดึงค่าล่าสุดซ้ำอีกครั้งก่อน push แล้วเขียนทับไฟล์ด้วยผลลัพธ์รอบนี้
-          git fetch origin main
-          git reset --soft origin/main
-          git add doodii.w3u
-          git commit --amend -m "chore: refresh doodii.w3u stream tokens" || true
-          git push origin HEAD:main --force-with-lease
+          git pull --rebase origin main
+          git push origin main
