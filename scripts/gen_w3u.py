@@ -1,24 +1,10 @@
 import json
 from pathlib import Path
 import re
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import requests
 
-NAME_TO_ID = {
-    "truesport_1": 1144,
-    "truesport_2": 1143,
-    "truesport_3": 1142,
-    "truesport_5": 1140,
-    "truesport_7": 1139,
-    "bein_1": 1744,
-    "bein_2": 1150,
-    "bein_3": 1755,
-    "spotv_1": 1131,
-    "spotv_2": 1130,
-    "premierfootball_3": 1586,
-    "trueflim_1": 1505,
-    "trueflim_2": 1506,
-}
-
+SEED_CHANNEL_ID = 1144  # ตัวล่อ 1 ช่องสำหรับขอ wmsAuthSign
 API_URL = "https://doodii.me/api/v1/loadtv/{channel_id}/url/mxplayer"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -79,7 +65,7 @@ def extract_m3u8(raw_text: str) -> list[str]:
   return list(dict.fromkeys(urls))
 
 
-def fetch_channel_url(cid: int, session: requests.Session) -> str:
+def fetch_seed_url(cid: int, session: requests.Session) -> str:
   url = API_URL.format(channel_id=cid)
   try:
     resp = session.get(url, headers=HEADERS, timeout=15)
@@ -91,6 +77,25 @@ def fetch_channel_url(cid: int, session: requests.Session) -> str:
     return ""
 
 
+def get_domain_and_token(url: str) -> tuple[str, str]:
+  parts = urlsplit(url)
+  domain = parts.netloc.lower()
+  query_dict = dict(parse_qsl(parts.query, keep_blank_values=True))
+  token = query_dict.get("wmsAuthSign", "")
+  return domain, token
+
+
+def apply_token(url: str, token: str) -> str:
+  parts = urlsplit(url)
+  query_items = parse_qsl(parts.query, keep_blank_values=True)
+  new_items = [(k, v) for k, v in query_items if k != "wmsAuthSign"]
+  new_items.append(("wmsAuthSign", token))
+  new_query = urlencode(new_items)
+  return urlunsplit(
+      (parts.scheme, parts.netloc, parts.path, new_query, parts.fragment)
+  )
+
+
 def main():
   if not W3U_FILE.exists():
     raise FileNotFoundError(f"ไม่พบไฟล์: {W3U_FILE}")
@@ -100,22 +105,37 @@ def main():
   updated = 0
 
   with requests.Session() as session:
+    seed_url = fetch_seed_url(SEED_CHANNEL_ID, session)
+    if not seed_url:
+      print(f"[FAIL] ดึง token จากช่องตัวล่อ ID {SEED_CHANNEL_ID} ไม่สำเร็จ")
+      return
+
+    token_domain, token = get_domain_and_token(seed_url)
+    if not token:
+      print(f"[FAIL] ไม่พบ wmsAuthSign ในลิงก์ที่ได้จาก ID {SEED_CHANNEL_ID}")
+      return
+
+    print(f"[TOKEN] ได้ token จาก ID {SEED_CHANNEL_ID} (โดเมนต้นทาง: {token_domain})")
+
     for st in stations:
       name = st.get("name", "")
-      cid = NAME_TO_ID.get(name)
-      if not cid:
-        print(f"[SKIP] {name}: ไม่พบ ID")
+      old_url = st.get("url", "")
+      if not old_url.startswith("http"):
+        print(f"[SKIP] {name}: url ไม่ถูกต้อง")
         continue
 
-      new_url = fetch_channel_url(cid, session)
-      if new_url and new_url != st.get("url"):
+      domain = urlsplit(old_url).netloc.lower()
+      if domain != token_domain:
+        print(f"[KEEP] {name}: โดเมนไม่ตรง ({domain} != {token_domain})")
+        continue
+
+      new_url = apply_token(old_url, token)
+      if new_url != old_url:
         st["url"] = new_url
         updated += 1
-        print(f"[OK]   {name} (ID {cid}): อัปเดต url ใหม่แล้ว")
-      elif new_url:
-        print(f"[SAME] {name} (ID {cid}): url เหมือนเดิม")
+        print(f"[OK]   {name}: อัปเดต token แล้ว")
       else:
-        print(f"[KEEP] {name} (ID {cid}): ดึงไม่สำเร็จ คง url เดิม")
+        print(f"[SAME] {name}: token เหมือนเดิม")
 
   if updated > 0:
     W3U_FILE.write_text(
