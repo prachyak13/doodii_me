@@ -4,6 +4,96 @@
   "author": "doodii",
   "stations": [
     {
+    "name": "monomax_1",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/1.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max01/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+  },
+  {
+    "name": "monomax_2",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/2.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max02/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+  },
+  {
+    "name": "monomax_3",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/3.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max03/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+  },
+  {
+    "name": "monomax_4",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/4.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max04/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+  },
+  {
+    "name": "monomax_5",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/5.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max05/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+  },
+  {
+    "name": "monomax_6",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/6.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max06/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+  },
+  {
+    "name": "monomax_7",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/7.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max07/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+  },
+  {
+    "name": "monomax_8",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/8.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max08/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+  },
+  {
+    "name": "monomax_9",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/9.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max09/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+  },
+  {
+    "name": "monomax_10",
+    "image": "https://raw.githubusercontent.com/prachyak13/doodii_me/refs/heads/main/pic/monomax/10.jpeg",
+    "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/max10/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjM4IFBNJmhhc2hfdmFsdWU9Y1EzRm81T0NuMjR5TU1xUmpLczdZUT09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
+    "referer": "https://doodii.me/",
+    "userAgent": "Mozilla/5.0 (Linux; Android 12; Wiseplay TV Build/SQ1A.220105.002) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safa",
+    "info": "https://doodii.me/",
+    "playInNatPlayer": true
+ },
+  {
       "name": "truesport_1",
       "image": "https://doodii.me/images/tv/g6YKUpBO26xkt6lRc7KsHo8nerNroTv1.jpg",
       "url": "https://doodii-1.akamomo558.top/doodii-mxplayer/ts01/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMjAvMjAyNiAzOjAwOjMyIFBNJmhhc2hfdmFsdWU9QUdnRkJPaEFyQUFYazYzSHlJRFlmdz09JnZhbGlkbWludXRlcz0xMjAmaWQ9MQ==",
